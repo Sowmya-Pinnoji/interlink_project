@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Grid Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .title {
+            text-align: center;
+            margin: 20px 0;
+            font-size:70px;
+        }
+
+        /* 3 columns x 2 rows grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, auto);
+            gap: 20px;
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .product-card {
+            background: #e5c5f2ff;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .product-card p {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 class="title">Products</h2>
+
+<div class="grid-container" id="productGrid"></div>
+
+<script>
+    const products = [
+        { name: "Running Shoes", price: 2499, image: "three.jpeg" },
+        { name: "Casual Sneakers", price: 1999, image: "four.jpeg" },
+        { name: "Sports Shoes", price: 2999, image: "five.jpeg" },
+        { name: "Formal Oxfords", price: 1799, image: "one.webp" },
+        { name: "Leather Loafers", price: 2699, image: "two.jpg" },
+        { name: "Blue Sports Sandals", price: 3199, image: "six.jpeg" }
+    ];
+
+    const grid = document.getElementById("productGrid");
+
+    products.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <h3>${product.name}</h3>
+            <p>₹${product.price}</p>
+        `;
+
+        grid.appendChild(card);
+    });
+</script>
+<footer style="text-align: center;"><i>--By Sowmya Pinnoji💜--</i> &copy interlink</footer>
+</body>
+</html>

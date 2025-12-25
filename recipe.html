@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Recipe Book</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+            margin: 0;
+        }
+
+        header {
+            background: #a0e4e9ff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #bda3f7ff;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 10px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        nav .recipe #r1{
+            height:100%;
+            width:100%;
+        }
+
+        nav a:hover {
+            color: #ff7043;
+        }
+
+        /* 🔁 FLEX SLIDING CONTAINER (CHANGED) */
+        .container {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
+
+        .container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .recipe-card {
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            flex-shrink: 0;
+            flex-grow: 1;
+            transition: flex-grow 0.4s ease, transform 0.3s ease;
+        }
+
+        /* 🔥 When selected */
+        .recipe-card.active {
+            flex-grow: 3;
+            transform: scale(1.03);
+        }
+
+
+        .recipe-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .recipe-content {
+            padding: 15px;
+        }
+
+        h3 {
+            margin-top: 0;
+            color: #4865f6ff;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        button {
+            background: #a4eef3ff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .steps {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍳 My Custom Recipe</h1>
+    <p>Simple • Tasty • Homemade</p>
+</header>
+
+<nav class="recipe">
+    <a href="#" onclick="filterRecipe('r1')">Biryani</a>
+    <a href="#" onclick="filterRecipe('r2')">Pasta</a>
+    <a href="#" onclick="filterRecipe('r3')">Paneer Curry</a>
+    <a href="#" onclick="filterRecipe('r4')">Pancakes</a>
+    <a href="#" onclick="filterRecipe('r5')">Salad</a>
+    <a href="#" onclick="filterRecipe('all')">All</a>
+</nav>
+
+<div class="container">
+
+    <!-- Recipe 1 -->
+    <div class="recipe-card" id="r1" onclick="selectCard(this)">
+        <img src="biryani.webp">
+        <div class="recipe-content">
+            <h3>Chicken Biryani</h3>
+            <b>Ingredients:</b>
+            <ul>
+                <li>Rice</li><li>Chicken</li><li>Spices</li>
+            </ul>
+            <button onclick="toggleSteps(0)">View Steps</button>
+            <ol class="steps">
+                <li>Marinate chicken</li>
+                <li>Cook rice</li>
+                <li>Layer and cook</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Recipe 2 -->
+    <div class="recipe-card" id="r2" onclick="selectCard(this)">
+        <img src="pasta.jpg">
+        <div class="recipe-content">
+            <h3>White Sauce Pasta</h3>
+            <b>Ingredients:</b>
+            <ul>
+                <li>Pasta</li><li>Milk</li><li>Cheese</li>
+            </ul>
+            <button onclick="toggleSteps(1)">View Steps</button>
+            <ol class="steps">
+                <li>Boil pasta</li>
+                <li>Prepare sauce</li>
+                <li>Mix and serve</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Recipe 3 -->
+    <div class="recipe-card" id="r3" onclick="selectCard(this)">
+        <img src="paneer.webp">
+        <div class="recipe-content">
+            <h3>Paneer Butter Masala</h3>
+            <b>Ingredients:</b>
+            <ul>
+                <li>Paneer</li><li>Butter</li><li>Tomato</li>
+            </ul>
+            <button onclick="toggleSteps(2)">View Steps</button>
+            <ol class="steps">
+                <li>Prepare gravy</li>
+                <li>Add paneer</li>
+                <li>Simmer and serve</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Recipe 4 -->
+    <div class="recipe-card" id="r4" onclick="selectCard(this)">
+        <img src="pancake.jpg">
+        <div class="recipe-content">
+            <h3>Pancakes</h3>
+            <b>Ingredients:</b>
+            <ul>
+                <li>Flour</li><li>Milk</li><li>Egg</li>
+            </ul>
+            <button onclick="toggleSteps(3)">View Steps</button>
+            <ol class="steps">
+                <li>Prepare batter</li>
+                <li>Cook on pan</li>
+                <li>Serve hot</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Recipe 5 -->
+    <div class="recipe-card" id="r5" onclick="selectCard(this)">
+        <img src="salad.jpg">
+        <div class="recipe-content">
+            <h3>Fresh Vegetable Salad</h3>
+            <b>Ingredients:</b>
+            <ul>
+                <li>Vegetables</li><li>Salt</li><li>Lemon</li>
+            </ul>
+            <button onclick="toggleSteps(4)">View Steps</button>
+            <ol class="steps">
+                <li>Chop vegetables</li>
+                <li>Mix seasoning</li>
+                <li>Serve fresh</li>
+            </ol>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleSteps(index) {
+        const steps = document.getElementsByClassName("steps")[index];
+        steps.style.display = steps.style.display === "block" ? "none" : "block";
+    }
+
+    function selectCard(card) {
+        const cards = document.querySelectorAll(".recipe-card");
+        cards.forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+    }
+
+    function filterRecipe(id) {
+        const cards = document.querySelectorAll(".recipe-card");
+
+        cards.forEach(card => {
+            if (id === "all" || card.id === id) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+</script>
+<footer style="text-align: center;"><i>--By Sowmya Pinnoji💜--</i> &copy interlink</footer>
+
+</body>
+</html>
